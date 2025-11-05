@@ -1,60 +1,22 @@
+/* Remove default Vite styles that conflict */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  max-width: none;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
-
-/* ========== START ASSIGNMENT 1 CSS ========== */
-body {
-    color: black;
-    font-family: 'Roboto', sans-serif;
-    font-size: 14px;
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-}
+/* ========== HERES THE ASSIGNMENT 1 CSS ========== */
 
 /* ========== CONTAINER STYLE ========== */
 .container {
     display: flex;
-    flex: 1;       
+    flex: 1;
+    height: 100%;
 }
 
 /* ========== HEADER STYLES ========== */
@@ -65,7 +27,7 @@ body {
   background-color: #dc4c3e;
   color: #ffffff;
   padding: 10px 20px;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .header-left {
@@ -110,7 +72,7 @@ body {
 
 .quick-find::placeholder {
   color: #ffffff;
-  font-family: 'Roboto';
+  font-family: 'Roboto', sans-serif;
 }
 
 .header-right {
@@ -132,6 +94,13 @@ body {
 #navbar {
     background: #fefbf2;
     width: 300px;
+    padding: 20px;
+}
+
+#navbar ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
 }
 
 #navbar li {
@@ -142,7 +111,13 @@ body {
   color: #000000;
 }
 
+#navbar li img {
+  width: 24px;
+  height: 24px;
+}
+
 .nav-count {
+  margin-left: auto;
   font-size: 12px;
   color: #7e7d79;
 }
@@ -158,27 +133,30 @@ body {
 #main-content {
   flex: 1;
   background-color: #ffffff;
-  padding-left: 30px;
+  padding: 30px;
 }
 
 #main-content h1 {
   font-size: 20px;
+  margin-bottom: 20px;
 }
 
 .task-list {
   list-style-type: none;
   padding: 0;
+  margin: 20px 0;
 }
 
-.task-list li {
+.task-item {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 15px;
+  padding: 10px;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-/* checkbox styling */
-.rounded-checkbox {
+.task-item input[type="checkbox"] {
   width: 20px;
   height: 20px;
   border-radius: 50%;
@@ -190,7 +168,98 @@ body {
   cursor: pointer;
 }
 
-.rounded-checkbox:checked {
+.task-item input[type="checkbox"]:checked {
   appearance: auto;
   clip-path: circle(50% at 50% 50%);
+}
+
+.task-item span {
+  flex: 1;
+}
+
+.task-item span.completed {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.task-item button {
+  padding: 5px 10px;
+  font-size: 12px;
+  background-color: #dc4c3e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.task-item button:hover {
+  background-color: #c23a2e;
+}
+
+/* ========== TASK FORM STYLES ========== */
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form input[type="text"] {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+form button[type="submit"] {
+  padding: 10px 20px;
+  background-color: #dc4c3e;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+form button[type="submit"]:hover {
+  background-color: #c23a2e;
+}
+
+/* ========== TASK COUNTER / FILTERS ========== */
+.task-counter-component {
+  margin: 20px 0;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+}
+
+.task-counter-component p {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+}
+
+.filters button {
+  padding: 8px 16px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.filters button:hover {
+  background-color: #f0f0f0;
+}
+
+.filters button.active {
+  background-color: #dc4c3e;
+  color: white;
+  border-color: #dc4c3e;
 }

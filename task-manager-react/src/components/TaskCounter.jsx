@@ -5,7 +5,7 @@ function TaskCounter({ tasks, filter, setFilter}) {
 
     return (
         <div className="task-counter">
-            <p> {completed} of {total} tasks completed</p>
+            <p> {completedTasks} of {totalTasks} tasks completed</p>
         <div className="filters">
             <button
                 className={filter === 'all' ? 'active' : ''}
